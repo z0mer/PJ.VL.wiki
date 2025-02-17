@@ -1,0 +1,1 @@
+![Diagrama de Casos de Uso](https://github.com/z0mer/PJ.VL/blob/main/DiagramaDeCasosDeUso.jpg)
