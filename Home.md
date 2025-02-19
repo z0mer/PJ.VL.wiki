@@ -39,5 +39,5 @@ A locadora VL enfrenta desafios operacionais por não dispor de um sistema próp
 
 ## Autores ✒️  
 
-| Anna Carolina Zomer ⬇️ <br> [![GitHub](https://img.shields.io/badge/GitHub-181717.svg?style=for-the-badge&logo=GitHub&logoColor=white)] https://github.com/z0mer) | Humberto Pellegrini ⬇️ <br> [![GitHub](https://img.shields.io/badge/GitHub-181717.svg?style=for-the-badge&logo=GitHub&logoColor=white)](https://github.com/Humbertin07) |
+| Anna Carolina Zomer ⬇️ <br> [![GitHub](https://img.shields.io/badge/GitHub-181717.svg?style=for-the-badge&logo=GitHub&logoColor=white)](https://github.com/z0mer) | Humberto Pellegrini ⬇️ <br> [![GitHub](https://img.shields.io/badge/GitHub-181717.svg?style=for-the-badge&logo=GitHub&logoColor=white)](https://github.com/Humbertin07) |
 |-------------------|--------------------|
