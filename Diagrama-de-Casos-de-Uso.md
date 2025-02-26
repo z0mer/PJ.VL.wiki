@@ -1,4 +1,4 @@
-![Diagrama de Casos de Uso](https://github.com/z0mer/PJ.VL/blob/main/DiagramaDeCasosDeUso.jpg)
+![](https://github.com/z0mer/PJ.VL/blob/main/Screenshot_20250226_202725_Samsung%20Notes.jpg)
 
 ## UC01 – Cadastro
 **Atores Envolvidos:** Cliente  
