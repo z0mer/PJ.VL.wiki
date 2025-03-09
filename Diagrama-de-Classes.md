@@ -1,67 +1,147 @@
 ```mermaid
+---
+title: Sistema de Locação - VL
+---
 classDiagram
-    %% Definição das Classes
-    
-    class CLIENTE {
-        +int id_cliente PK
-        +string nome
-        +string email
-        +date data_cadastro
+    class Cliente{
+        int id 
+        String nome 
+        String endereco 
+        Documento documento
+        String telefone
+        String email 
+        Boolean possuiLocacaoPendente 
+        List historicoLocacoes 
+        + cadastrar()
+        + editarDados()
+        + removerCadastro()
+        + buscarCliente()
+        + listarLocacoes()
+        + consultarHistorico()
     }
     
-    class ATENDENTE {
-        +int id_atendente PK
-        +string nome
-        +float desempenho
+    class Atendente{
+         int id 
+         String nome 
+         float indicePerformance
+         boolean estaDisponivel
+         + adicionar()
+         + editar()
+         + remover()
+         + consultar()
+         + calcularIndice()
+         + verificarDisponibilidade()
     }
     
-    class VEICULO {
-        +int id_veiculo PK
-        +string modelo
-        +string placa UNIQUE
-        +string categoria
-        +boolean disponivel
+    class Veiculo{
+         int id 
+         String tipoCategoria 
+         String modelo 
+         String placa
+         String situacao
+         + cadastrarVeiculo()
+         + editarVeiculo()
+         + excluirVeiculo()
+         + buscarVeiculo()
+         + alterarStatus()
     }
     
-    class LOCACAO {
-        +int id_locacao PK
-        +date data_inicio
-        +date data_fim
-        +int id_cliente FK
-        +int id_atendente FK
-        +int id_veiculo FK
-        +boolean concluida
+    class Locacao{
+        int id
+        Cliente cliente 
+        Veiculo veiculo
+        Date dataInicio
+        Date dataTermino
+        float totalPagar
+        Pagamento formaPagamento
+        float valorReserva
+        List documentos
+        Promocao desconto
+        + registrarLocacao()
+        + atualizarDadosLocacao()
+        + cancelarLocacao()
+        + buscarLocacao()
+        + calcularTotal()
+        + verificarDisponibilidade()
+        + gerarComprovantes()
+    }   
+    
+    class Pagamento{
+        int id 
+        String metodo 
+        float valorPago
+        byte[] comprovantePagamento
+        + registrarPagamento()
+        + editarPagamento()
+        + excluirPagamento()
+        + consultarPagamento()
+        + validarMetodo()
+        + calcularValorFinal()
     }
     
-    class PAGAMENTO {
-        +int id_pagamento PK
-        +int id_locacao FK
-        +string tipo_pagamento
-        +decimal valor
-        +boolean confirmado
+    class Promocao{
+          String tipo
+          float descontoAplicado
+          boolean direitoUpgrade
+          + adicionarPromocao()
+          + modificarPromocao()
+          + removerPromocao()
+          + buscarPromocao()
+          + aplicarDesconto()
+          + validarUpgrade()
     }
-    
-    class DOCUMENTO {
-        +int id_documento PK
-        +int id_locacao FK
-        +string tipo
-        +string caminho_arquivo
+
+    class Documento{
+         String tipo 
+         byte[] imagem
+         String conteudoExtraido
+         + armazenarDocumento()
+         + processarOCR()
+         + validarDados()
     }
-    
-    class MULTA {
-        +int id_multa PK
-        +int id_locacao FK
-        +decimal valor
-        +string descricao
-        +date data_infracao
+
+    class Multa{
+         int id
+         Veiculo veiculo
+         float valor
+         Date dataOcorrencia
+         Cliente responsavel
+         + registrarMulta()
+         + alterarMulta()
+         + removerMulta()
+         + buscarMulta()
+         + calcularValorTotal()
     }
-    
-    %% Definição dos Relacionamentos
-    
-    CLIENTE "1" -- "0..*" LOCACAO : "realiza"
-    ATENDENTE "1" -- "0..*" LOCACAO : "processa"
-    VEICULO "1" -- "0..*" LOCACAO : "é alugado em"
-    LOCACAO "1" -- "0..*" PAGAMENTO : "gera"
-    LOCACAO "1" -- "0..*" DOCUMENTO : "possui"
-    LOCACAO "1" -- "0..*" MULTA : "pode gerar"
+
+    class Portal{
+        Cliente usuario
+        List locacoesRealizadas
+        String responsavelAtendimento
+        + acessarPortal()
+        + realizarLocacao()
+        + visualizarHistorico()
+        + cancelarReserva()
+    }
+
+    class SistemaDETRAN{
+        int id
+        List listaMultas
+        + consultarMultas()
+        + registrarOcorrencias()
+        + notificarUsuario()
+    }
+
+    Cliente "*" --> "1" Portal: Acessa
+    Cliente "*" --> "*" Locacao: Solicita
+    Cliente "*" --> "*" Pagamento: Efetua
+    Atendente "*" --> "1" Portal: Gerencia
+    Atendente "*" --> "*" Locacao: Aprova
+    Portal "1" --> "*" Atendente: Distribui
+    Portal "1" --> "1" Documento: Processa
+    Documento "1" --> "1" SistemaDETRAN: Consulta 
+    Locacao "1" --> "1" Veiculo: Possui
+    Locacao "*" --> "1" Promocao: Aplica
+    Multa "*" --> "1" Veiculo: Relacionada
+    Cliente "*" --> "*" Documento: Apresenta
+
 ```
