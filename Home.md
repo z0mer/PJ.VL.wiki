@@ -34,6 +34,7 @@ A locadora VL enfrenta desafios operacionais por não dispor de um sistema próp
 | 🚗 |
 |---------|
 | [Diagrama de Casos de Uso](https://github.com/z0mer/PJ.VL/wiki/Diagrama-de-Casos-de-Uso) |
+| [DIagrama de Classes](https://github.com/z0mer/PJ.VL/wiki/Diagrama-de-Classes) |
 
 </div>
 
