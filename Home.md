@@ -38,6 +38,8 @@ A locadora VL enfrenta desafios operacionais por não dispor de um sistema próp
 | [Diagrama de Sequência](https://github.com/z0mer/PJ.VL/wiki/Diagrama-de-Sequ%C3%AAncia) |
 | [Diagrama de Estado](https://github.com/z0mer/PJ.VL/wiki/Diagrama-de-Estados) |
 | [Diagrama de Atividade](https://github.com/z0mer/PJ.VL/wiki/Diagrama-de-Atividade)|
+| [Diagrama de Componentes](https://github.com/z0mer/PJ.VL/wiki/Diagrama-de-Componentes) |
+| [Diagrama de Implantação](https://github.com/z0mer/PJ.VL/wiki/Diagrama-de-Implanta%C3%A7%C3%A3o) |
 
 </div>
 
